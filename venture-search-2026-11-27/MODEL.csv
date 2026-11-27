@@ -1,0 +1,116 @@
+finalist,param,value,unit,kind,source_ids_or_formula,note
+FEMA,ca_counties,57,count,observed,V-20,Census counts SF as a city
+FEMA,ca_cities,482,count,observed,V-20,
+FEMA,ca_special_districts,2949,count,observed,V-20,excludes school districts (also PA-eligible)
+FEMA,share_active_pa_applicant_3yr,0.25,fraction,ASSUMPTION,none,share of CA local govts with an open PA project in a 3-yr window; replace with OpenFEMA PublicAssistanceApplicants count (blocked in this run)
+FEMA,entry_adoption,0.10,fraction,ASSUMPTION,none,share of active applicants buying within 5 years
+FEMA,price_per_customer_yr,12000,USD/yr,ASSUMPTION,V-01;V-02;V-04,anchor: Pasadena paid $1.45M NTE for consultants; Cat Z = 5% of award; $12k = Cat Z of a $240k award
+FEMA,us_local_govts,90837,count,observed,V-20,
+FEMA,us_share_active,0.15,fraction,ASSUMPTION,none,
+FEMA,us_adoption,0.10,fraction,ASSUMPTION,none,
+FEMA,us_price,15000,USD/yr,ASSUMPTION,none,
+FEMA,states_recipients,56,count,observed,none,50 states + DC + 5 territories (recipients); tribes excluded
+FEMA,state_adoption,0.35,fraction,ASSUMPTION,none,
+FEMA,state_price,750000,USD/yr,ASSUMPTION,V-09,state-scale PA systems sold by ICF/Tidal Basin/IEM; price not public
+FEMA,receivables_advanced,1000000000,USD outstanding,ASSUMPTION,DR-01;V-06,~$10B backlog owed nationally (DR-01); 10% share financed
+FEMA,net_interest_margin,0.035,fraction/yr,ASSUMPTION,none,after cost of capital; credit risk is federal-policy risk
+FEMA,var_cost_inference_per_customer,300,USD/yr,ESTIMATE,prior-run measured $0.004-0.06/page,~5k pages/yr at up to $0.06
+FEMA,var_cost_human_review_hrs,40,hours/yr,ESTIMATE,none,founder/analyst review per customer-year
+FEMA,human_cost_per_hr,60,USD/hr,ASSUMPTION,none,
+FEMA,onboarding_support_hrs,15,hours/yr,ESTIMATE,none,
+FEMA,cac_usd,6000,USD/customer,ESTIMATE,none,conference travel + months of public-sector selling
+FEMA,expected_customer_life_yrs,3,years,ASSUMPTION,none,a disaster's projects run 3-5+ yrs; churn after closeout unless next disaster
+FSMA,us_produce_wholesalers,7518,count,vendor_estimate,PS-scan (naics directory),undated directory count NAICS 424480; official CBP not retrieved
+FSMA,ca_share,0.16,fraction,ASSUMPTION,none,
+FSMA,entry_adoption,0.10,fraction,ASSUMPTION,none,
+FSMA,price_per_customer_yr,1800,USD/yr,ASSUMPTION,V-24,$150/mo vs ReposiTrak floor $49/mo
+FSMA,all_recordkeepers,502000,count,official,PS-06,FDA PRA estimate of shipper/receiver recordkeepers
+FSMA,broad_adoption,0.02,fraction,ASSUMPTION,none,
+FSMA,broad_price,600,USD/yr,ASSUMPTION,V-24,
+FSMA,var_cost_per_customer,250,USD/yr,ESTIMATE,none,EDI/VAN fees + inference on invoices/labels
+FSMA,support_hrs,8,hours/yr,ESTIMATE,none,
+FSMA,human_cost_per_hr,60,USD/hr,ASSUMPTION,none,
+FSMA,cac_usd,900,USD/customer,ESTIMATE,none,in-person at markets; low ACV limits CAC
+FSMA,expected_customer_life_yrs,4,years,ASSUMPTION,none,
+ZONE0,ca_fire_agencies_whp,150,count,ASSUMPTION,none,agencies running defensible-space programs in FHSZ; not counted in this run
+ZONE0,entry_adoption,0.10,fraction,ASSUMPTION,none,
+ZONE0,price_per_customer_yr,15000,USD/yr,ASSUMPTION,RP-15;RP-20,agencies recover $115-$321/inspection; MWPA ~$4M/yr program spend
+ZONE0,structures_zone0,2000000,count,scan_estimate,RP-21,
+ZONE0,insurer_data_fee_per_structure_yr,2,USD/yr,ASSUMPTION,none,
+ZONE0,insurer_coverage_share,0.25,fraction,ASSUMPTION,none,
+ZONE0,var_cost_per_customer,1500,USD/yr,ESTIMATE,none,photo/vision inference + hosting
+ZONE0,support_hrs,40,hours/yr,ESTIMATE,none,
+ZONE0,human_cost_per_hr,60,USD/hr,ASSUMPTION,none,
+ZONE0,cac_usd,8000,USD/customer,ESTIMATE,none,
+ZONE0,expected_customer_life_yrs,5,years,ASSUMPTION,none,
+FEMA,ca_local_govts,3488.0,count,calc,counties+cities+special districts,
+FEMA,ca_active_applicants,872.0,count,calc,ca_local_govts * share_active,
+FEMA,ca_customers,87.2,count,calc,ca_active * entry_adoption,
+FEMA,entry_revenue_CA,1046400.0,USD/yr,calc,ca_customers * price,
+FEMA,us_active_applicants,13625.55,count,calc,us_local_govts * us_share_active,
+FEMA,expansion_revenue_US_local,20438325.0,USD/yr,calc,us_active * us_adoption * us_price,
+FEMA,expansion_revenue_states,14700000.0,USD/yr,calc,56 * state_adoption * state_price,
+FEMA,finance_transaction_volume,1000000000.0,USD outstanding,calc,"input (volume, NOT revenue)",
+FEMA,finance_net_revenue,35000000.0,USD/yr,calc,receivables_advanced * net_interest_margin,
+FEMA,finance_gross_profit_after_10pct_loss_reserve,31500000.0,USD/yr,calc,net revenue - 10% loss reserve (ASSUMPTION),
+FEMA,scaled_total_revenue,70138325.0,USD/yr,calc,US local + states + finance net revenue,
+FEMA,servicing_cost_per_customer,3600.0,USD/yr,calc,var_cost + hrs*rate,
+FEMA,gross_profit_per_customer,8400.0,USD/yr,calc,price - servicing,
+FEMA,gross_margin,0.7,fraction,calc,gross_profit / price,
+FEMA,cac_payback_months,8.57,months (-1 = never),calc,cac / (gross_profit/12),
+FEMA,bounded_ltv,25200.0,USD,calc,gross_profit * expected_life_yrs,
+FEMA,ltv_to_cac,4.2,ratio,calc,bounded_ltv / cac,
+FEMA,servicing_cost_per_customer_DOWNSIDE,7200.0,USD/yr,calc,var_cost + hrs*rate,
+FEMA,gross_profit_per_customer_DOWNSIDE,-1200.0,USD/yr,calc,price - servicing,
+FEMA,gross_margin_DOWNSIDE,-0.2,fraction,calc,gross_profit / price,
+FEMA,cac_payback_months_DOWNSIDE,-1,months (-1 = never),calc,cac / (gross_profit/12),
+FEMA,bounded_ltv_DOWNSIDE,-3600.0,USD,calc,gross_profit * expected_life_yrs,
+FEMA,ltv_to_cac_DOWNSIDE,-0.6,ratio,calc,bounded_ltv / cac,
+FEMA,customers_for_1M_ARR,66.67,customers,calc,1000000/price,
+FEMA,share_of_reachable_for_1M,0.0,fraction,calc,customers_needed / 13626 reachable,
+FEMA,customers_for_10M_ARR,666.67,customers,calc,10000000/price,
+FEMA,share_of_reachable_for_10M,0.05,fraction,calc,customers_needed / 13626 reachable,
+FEMA,customers_for_100M_ARR,6666.67,customers,calc,100000000/price,
+FEMA,share_of_reachable_for_100M,0.49,fraction,calc,customers_needed / 13626 reachable,
+FSMA,ca_produce_wholesalers,1202.88,count,calc,us_wholesalers * ca_share,
+FSMA,entry_revenue_CA,216518.4,USD/yr,calc,ca_wholesalers * adoption * price,
+FSMA,expansion_revenue_US_wholesalers,1353240.0,USD/yr,calc,us_wholesalers * adoption * price,
+FSMA,expansion_revenue_all_recordkeepers,6024000.0,USD/yr,calc,502k * broad_adoption * broad_price,
+FSMA,servicing_cost_per_customer,730.0,USD/yr,calc,var_cost + hrs*rate,
+FSMA,gross_profit_per_customer,1070.0,USD/yr,calc,price - servicing,
+FSMA,gross_margin,0.59,fraction,calc,gross_profit / price,
+FSMA,cac_payback_months,10.09,months (-1 = never),calc,cac / (gross_profit/12),
+FSMA,bounded_ltv,4280.0,USD,calc,gross_profit * expected_life_yrs,
+FSMA,ltv_to_cac,4.76,ratio,calc,bounded_ltv / cac,
+FSMA,servicing_cost_per_customer_DOWNSIDE,1460.0,USD/yr,calc,var_cost + hrs*rate,
+FSMA,gross_profit_per_customer_DOWNSIDE,-560.0,USD/yr,calc,price - servicing,
+FSMA,gross_margin_DOWNSIDE,-0.62,fraction,calc,gross_profit / price,
+FSMA,cac_payback_months_DOWNSIDE,-1,months (-1 = never),calc,cac / (gross_profit/12),
+FSMA,bounded_ltv_DOWNSIDE,-2240.0,USD,calc,gross_profit * expected_life_yrs,
+FSMA,ltv_to_cac_DOWNSIDE,-2.49,ratio,calc,bounded_ltv / cac,
+FSMA,customers_for_1M_ARR,555.56,customers,calc,1000000/price,
+FSMA,share_of_reachable_for_1M,0.07,fraction,calc,customers_needed / 7518 reachable,
+FSMA,customers_for_10M_ARR,5555.56,customers,calc,10000000/price,
+FSMA,share_of_reachable_for_10M,0.74,fraction,calc,customers_needed / 7518 reachable,
+FSMA,customers_for_100M_ARR,55555.56,customers,calc,100000000/price,
+FSMA,share_of_reachable_for_100M,7.39,fraction,calc,customers_needed / 7518 reachable,
+ZONE0,entry_revenue_CA_agencies,225000.0,USD/yr,calc,agencies * adoption * price,
+ZONE0,expansion_revenue_insurer_data,1000000.0,USD/yr,calc,structures * coverage * fee,
+ZONE0,servicing_cost_per_customer,3900.0,USD/yr,calc,var_cost + hrs*rate,
+ZONE0,gross_profit_per_customer,11100.0,USD/yr,calc,price - servicing,
+ZONE0,gross_margin,0.74,fraction,calc,gross_profit / price,
+ZONE0,cac_payback_months,8.65,months (-1 = never),calc,cac / (gross_profit/12),
+ZONE0,bounded_ltv,55500.0,USD,calc,gross_profit * expected_life_yrs,
+ZONE0,ltv_to_cac,6.94,ratio,calc,bounded_ltv / cac,
+ZONE0,servicing_cost_per_customer_DOWNSIDE,7800.0,USD/yr,calc,var_cost + hrs*rate,
+ZONE0,gross_profit_per_customer_DOWNSIDE,-300.0,USD/yr,calc,price - servicing,
+ZONE0,gross_margin_DOWNSIDE,-0.04,fraction,calc,gross_profit / price,
+ZONE0,cac_payback_months_DOWNSIDE,-1,months (-1 = never),calc,cac / (gross_profit/12),
+ZONE0,bounded_ltv_DOWNSIDE,-1500.0,USD,calc,gross_profit * expected_life_yrs,
+ZONE0,ltv_to_cac_DOWNSIDE,-0.19,ratio,calc,bounded_ltv / cac,
+ZONE0,customers_for_1M_ARR,66.67,customers,calc,1000000/price,
+ZONE0,share_of_reachable_for_1M,0.44,fraction,calc,customers_needed / 150 reachable,
+ZONE0,customers_for_10M_ARR,666.67,customers,calc,10000000/price,
+ZONE0,share_of_reachable_for_10M,4.44,fraction,calc,customers_needed / 150 reachable,
+ZONE0,customers_for_100M_ARR,6666.67,customers,calc,100000000/price,
+ZONE0,share_of_reachable_for_100M,44.44,fraction,calc,customers_needed / 150 reachable,

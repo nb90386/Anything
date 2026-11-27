@@ -1,0 +1,32 @@
+{
+ "decisions_recorded": 35,
+ "decisions_dated_2023_plus": 28,
+ "adverse": 26,
+ "outcomes": {
+  "denied": 25,
+  "partial": 1,
+  "unclear": 1,
+  "granted": 1
+ },
+ "basis_counts_adverse": {
+  "TIME": 9,
+  "ELIG": 13,
+  "DOC": 4
+ },
+ "basis_share_adverse": {
+  "TIME": 0.346,
+  "ELIG": 0.5,
+  "DOC": 0.154
+ },
+ "dollars_at_issue_by_basis_where_shown": {
+  "TIME": 2113580,
+  "ELIG": 4536059,
+  "DOC": 1514655
+ },
+ "DOC_share": 0.154,
+ "DOC+PROC+TIME_share": 0.5,
+ "preregistered_verdict": "KILL (documentation wedge) \u2014 INCONCLUSIVE-DIRECTIONAL (n<30)",
+ "posthoc_proof_failures_in_ELIG": 5,
+ "posthoc_DOC_plus_proof_share": 0.346,
+ "posthoc_DOC_plus_proof_plus_TIME_share": 0.692
+}

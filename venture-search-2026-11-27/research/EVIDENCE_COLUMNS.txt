@@ -1,2 +1,7 @@
-claim_id,claim,source_url,publisher,document_date,access_date,page_section,excerpt_or_number,evidence_type,limitations
-evidence_type one of: direct_observation | official_data | inference | estimate | vendor_claim | unknown
+EVIDENCE.csv columns: claim_id,claim,source_url,publisher,document_date,access_date,page_section,excerpt_or_number,evidence_type,limitations,ledger_file
+evidence_type meanings in this run:
+- official_data / direct_observation: page or file actually downloaded and read (most PS- rows, via a scan agent's curl).
+- search_extract: content returned by a web-search tool restricted to the cited page/domain; page NOT opened (fetching was blocked in session).
+- unknown: a lead from search summaries that the scan agent could not open; treat as unverified.
+- vendor_claim / estimate / inference: as named.
+Prefix: V- orchestrator re-checks; DR- disaster/infra; PS- physical supply chain; RP- property/energy; EC- education/consumer/science; FD- funding/legal.

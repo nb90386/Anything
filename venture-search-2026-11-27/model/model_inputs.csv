@@ -1,0 +1,45 @@
+finalist,param,value,unit,kind,source_ids,note
+FEMA,ca_counties,57,count,observed,V-20,Census counts SF as a city
+FEMA,ca_cities,482,count,observed,V-20,
+FEMA,ca_special_districts,2949,count,observed,V-20,excludes school districts (also PA-eligible)
+FEMA,share_active_pa_applicant_3yr,0.25,fraction,ASSUMPTION,none,share of CA local govts with an open PA project in a 3-yr window; replace with OpenFEMA PublicAssistanceApplicants count (blocked in this run)
+FEMA,entry_adoption,0.10,fraction,ASSUMPTION,none,share of active applicants buying within 5 years
+FEMA,price_per_customer_yr,12000,USD/yr,ASSUMPTION,V-01;V-02;V-04,anchor: Pasadena paid $1.45M NTE for consultants; Cat Z = 5% of award; $12k = Cat Z of a $240k award
+FEMA,us_local_govts,90837,count,observed,V-20,
+FEMA,us_share_active,0.15,fraction,ASSUMPTION,none,
+FEMA,us_adoption,0.10,fraction,ASSUMPTION,none,
+FEMA,us_price,15000,USD/yr,ASSUMPTION,none,
+FEMA,states_recipients,56,count,observed,none,50 states + DC + 5 territories (recipients); tribes excluded
+FEMA,state_adoption,0.35,fraction,ASSUMPTION,none,
+FEMA,state_price,750000,USD/yr,ASSUMPTION,V-09,state-scale PA systems sold by ICF/Tidal Basin/IEM; price not public
+FEMA,receivables_advanced,1000000000,USD outstanding,ASSUMPTION,DR-01;V-06,~$10B backlog owed nationally (DR-01); 10% share financed
+FEMA,net_interest_margin,0.035,fraction/yr,ASSUMPTION,none,after cost of capital; credit risk is federal-policy risk
+FEMA,var_cost_inference_per_customer,300,USD/yr,ESTIMATE,prior-run measured $0.004-0.06/page,~5k pages/yr at up to $0.06
+FEMA,var_cost_human_review_hrs,40,hours/yr,ESTIMATE,none,founder/analyst review per customer-year
+FEMA,human_cost_per_hr,60,USD/hr,ASSUMPTION,none,
+FEMA,onboarding_support_hrs,15,hours/yr,ESTIMATE,none,
+FEMA,cac_usd,6000,USD/customer,ESTIMATE,none,conference travel + months of public-sector selling
+FEMA,expected_customer_life_yrs,3,years,ASSUMPTION,none,a disaster's projects run 3-5+ yrs; churn after closeout unless next disaster
+FSMA,us_produce_wholesalers,7518,count,vendor_estimate,PS-scan (naics directory),undated directory count NAICS 424480; official CBP not retrieved
+FSMA,ca_share,0.16,fraction,ASSUMPTION,none,
+FSMA,entry_adoption,0.10,fraction,ASSUMPTION,none,
+FSMA,price_per_customer_yr,1800,USD/yr,ASSUMPTION,V-24,$150/mo vs ReposiTrak floor $49/mo
+FSMA,all_recordkeepers,502000,count,official,PS-06,FDA PRA estimate of shipper/receiver recordkeepers
+FSMA,broad_adoption,0.02,fraction,ASSUMPTION,none,
+FSMA,broad_price,600,USD/yr,ASSUMPTION,V-24,
+FSMA,var_cost_per_customer,250,USD/yr,ESTIMATE,none,EDI/VAN fees + inference on invoices/labels
+FSMA,support_hrs,8,hours/yr,ESTIMATE,none,
+FSMA,human_cost_per_hr,60,USD/hr,ASSUMPTION,none,
+FSMA,cac_usd,900,USD/customer,ESTIMATE,none,in-person at markets; low ACV limits CAC
+FSMA,expected_customer_life_yrs,4,years,ASSUMPTION,none,
+ZONE0,ca_fire_agencies_whp,150,count,ASSUMPTION,none,agencies running defensible-space programs in FHSZ; not counted in this run
+ZONE0,entry_adoption,0.10,fraction,ASSUMPTION,none,
+ZONE0,price_per_customer_yr,15000,USD/yr,ASSUMPTION,RP-15;RP-20,agencies recover $115-$321/inspection; MWPA ~$4M/yr program spend
+ZONE0,structures_zone0,2000000,count,scan_estimate,RP-21,
+ZONE0,insurer_data_fee_per_structure_yr,2,USD/yr,ASSUMPTION,none,
+ZONE0,insurer_coverage_share,0.25,fraction,ASSUMPTION,none,
+ZONE0,var_cost_per_customer,1500,USD/yr,ESTIMATE,none,photo/vision inference + hosting
+ZONE0,support_hrs,40,hours/yr,ESTIMATE,none,
+ZONE0,human_cost_per_hr,60,USD/hr,ASSUMPTION,none,
+ZONE0,cac_usd,8000,USD/customer,ESTIMATE,none,
+ZONE0,expected_customer_life_yrs,5,years,ASSUMPTION,none,
