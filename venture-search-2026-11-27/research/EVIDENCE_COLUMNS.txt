@@ -1,0 +1,2 @@
+claim_id,claim,source_url,publisher,document_date,access_date,page_section,excerpt_or_number,evidence_type,limitations
+evidence_type one of: direct_observation | official_data | inference | estimate | vendor_claim | unknown

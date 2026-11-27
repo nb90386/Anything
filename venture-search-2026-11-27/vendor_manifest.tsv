@@ -1,0 +1,16 @@
+rank	name	repo	path	license	job
+1	office-hours (Startup Mode six forcing questions)	garrytan/gstack	office-hours/SKILL.md	MIT	1 Discover expensive problems from observed behavior
+2	fact-check (evidence ledger, source credibility)	petar-nauka/fact-check-skill	SKILL.md	MIT	3 Primary evidence & source quality
+3	interview-script (Mom Test, JTBD probing)	phuryn/pm-skills	pm-product-discovery/skills/interview-script/SKILL.md	MIT	6 Interviews eliciting past behavior
+4	strategy-red-team	phuryn/pm-skills	pm-execution/skills/strategy-red-team/SKILL.md	MIT	14 Stress-test the thesis
+5	market-sizing (bottom-up TAM/SAM/SOM)	phuryn/pm-skills	pm-market-research/skills/market-sizing/SKILL.md	MIT	8 Size from countable customers
+6	unit-economics (bounded LTV, CAC payback)	itsryanarmani/skills	unit-economics/SKILL.md	MIT	9 Unit economics & sensitivity
+7	public-procurement-and-rfp	mcorbett51090/RavenClaude	plugins/public-sector-govtech/skills/public-procurement-and-rfp/SKILL.md	MIT	5 Economic buyers & procurement paths
+8	competitor-profiling (dated profiles)	coreyhaines31/marketingskills	skills/competitor-profiling/SKILL.md	MIT	4 Incumbents, substitutes, workarounds
+9	pricing (WTP, value metric)	coreyhaines31/marketingskills	skills/pricing/SKILL.md	MIT	7 Willingness to pay & pricing
+10	prioritize-assumptions (impact x risk)	phuryn/pm-skills	pm-product-discovery/skills/prioritize-assumptions/SKILL.md	MIT	12 Cheapest informative experiment
+11	eval-plan	garrytan/gstack	eval-plan/SKILL.md	MIT	10 Technical feasibility & AI evaluation
+12	job-stories (When/I want/So I can)	phuryn/pm-skills	pm-execution/skills/job-stories/SKILL.md	MIT	2 Reconstruct workflows & jobs to be done
+13	prospecting (buying signals, verification)	coreyhaines31/marketingskills	skills/prospecting/SKILL.md	MIT	11 Distribution channel / reachable prospects
+14	verification-before-completion	obra/superpowers	skills/verification-before-completion/SKILL.md	MIT	13 Build & verify narrow prototype
+15	cold-email	coreyhaines31/marketingskills	skills/cold-email/SKILL.md	MIT	15 Communicate to customers (outreach)
